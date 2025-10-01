@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
+
+.App {
+  text-align: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+/* Home Page Styling */
+.homePage {
+  min-height: 100vh;
+  background-image: url('../public/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: 'Kalam', 'Comic Sans MS', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.homeContent {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+  color: #3e2723;
+}
+
+.header {
+  margin-bottom: 50px;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  text-shadow: 
+    2px 2px 4px rgba(139, 115, 85, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  background:  rgba(255, 255, 255, 0.9);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  margin: 0;
+  opacity: 0.8;
+  font-weight: 400;
+  border-radius: 5px;
+  background:  rgba(255, 255, 255, 0.9);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin: 50px 0;
+}
+
+.featureCard {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 3px solid rgba(139, 115, 85, 0.3);
+  transform: rotate(-1deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:nth-child(2n) {
+  transform: rotate(1deg);
+}
+
+.featureCard:nth-child(3n) {
+  transform: rotate(-0.5deg);
+}
+
+.featureCard:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 
+    0 12px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.featureIcon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.featureCard h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.5rem;
+  color: #3e2723;
+  font-weight: 700;
+}
+
+.featureCard p {
+  margin: 0;
+  font-size: 1rem;
+  color: #5d4037;
+  line-height: 1.5;
+}
+
+.navigation {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 50px 0;
+  flex-wrap: wrap;
+}
+
+.primaryButton {
+  background: #4caf50;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: 3px solid #388e3c;
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  transform: rotate(-2deg);
+}
+
+.primaryButton:hover {
+  background: #45a049;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.secondaryButton {
+  background: #ff9800;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: 3px solid #f57c00;
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  transform: rotate(2deg);
+}
+
+.secondaryButton:hover {
+  background: #e68900;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.profileLink {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-family: 'Comic Sans MS', cursive;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  border: 2px solid #61dafb;
+}
+
+.profileLink:hover {
+  background: #61dafb;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.footer {
+  margin-top: 50px;
+  opacity: 0.7;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #5d4037;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+  
+  .navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .primaryButton,
+  .secondaryButton {
+    font-size: 1rem;
+    padding: 12px 24px;
+  }
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

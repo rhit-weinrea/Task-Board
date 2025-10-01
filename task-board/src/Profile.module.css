@@ -1,0 +1,43 @@
+.profilePage {
+  min-height: 100vh;
+  background-image: url('../public/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: 'Kalam', 'Comic Sans MS', cursive;
+  padding: 20px;
+}
+
+.container {
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.homeLink {
+  color: #61dafb;
+  font-size: 18px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.homeLink:hover {
+  text-decoration: underline;
+}
+
+.imageContainer {
+  margin-top: 20px;
+}
+
+.profileImage {
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}

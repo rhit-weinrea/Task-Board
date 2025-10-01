@@ -1,0 +1,35 @@
+/* Sticker CSS */
+.sticker {
+  font-size: 32px;
+  display: inline-block;
+  transform: rotate(-15deg);
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-weight: bold;
+  position: relative;
+  color: transparent;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.sticker::before {
+  content: '';
+}
+
+.sticker:hover {
+  transform: rotate(-15deg) scale(1.05);
+}
+
+/* Alternative sticker styles for variety */
+.sticker:nth-child(2n) {
+  transform: rotate(10deg);
+}
+
+.sticker:nth-child(3n) {
+  transform: rotate(-25deg);
+}
+
+.sticker:nth-child(4n) {
+  transform: rotate(20deg);
+}

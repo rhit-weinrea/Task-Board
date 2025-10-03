@@ -214,6 +214,14 @@ const TaskNote = ({ task, onToggleComplete, onUpdateText, onAddSticker, onClearS
           </div>
         )}
 
+        {task.movedFromDay && (
+          <div className={styles.movedIndicator}>
+            <div className={styles.movedText}>
+              Moved from {task.movedFromDay}
+            </div>
+          </div>
+        )}
+
     
       </div>
       <div className={styles.shadow}></div>

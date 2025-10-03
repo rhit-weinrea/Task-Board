@@ -49,6 +49,12 @@ export const TaskProvider = ({ children }) => {
     return daysDifference > 0 ? daysDifference : 0;
   };
 
+  // Function to get the next day in the sequence
+  const getNextDay = (currentDay) => {
+    const currentIndex = days.indexOf(currentDay);
+    return days[(currentIndex + 1) % days.length];
+  };
+
   // Function to check if a task has any stickers (including completion stickers)
   const hasStickers = (task) => {
     return task.completed || (task.stickers && task.stickers.length > 0);
@@ -59,7 +65,7 @@ export const TaskProvider = ({ children }) => {
     const today = new Date().toISOString().split('T')[0];
     const currentDayName = days[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1]; // Adjust for Monday = 0
     
-    // Find tasks that were due today and have stickers
+    // Find tasks that were due today and have stickers (completed tasks)
     const completedToday = tasks.filter(task => 
       task.day === currentDayName && hasStickers(task)
     );
@@ -73,37 +79,87 @@ export const TaskProvider = ({ children }) => {
           completedDate: today
         }))
       ]);
-      
-      // Remove completed tasks from active tasks
-      setTasks(prev => prev.filter(task => 
-        !(task.day === currentDayName && hasStickers(task))
-      ));
     }
-    
-    // Update overdue status for remaining tasks
-    setTasks(prev => prev.map(task => ({
-      ...task,
-      daysOverdue: calculateDaysOverdue(task.createdDate, task.day)
-    })));
+
+    // Find incomplete tasks from previous days that need to be moved forward
+    const tasksToMoveForward = tasks.filter(task => {
+      if (hasStickers(task)) return false; // Don't move completed tasks
+      
+      const taskDayIndex = days.indexOf(task.day);
+      const currentDayIndex = days.indexOf(currentDayName);
+      
+      // Check if task is from a previous day (considering week wraparound)
+      if (currentDayIndex >= taskDayIndex) {
+        return currentDayIndex > taskDayIndex;
+      } else {
+        // Week wraparound case (e.g., Sunday to Monday)
+        return true;
+      }
+    });
+
+    // Update tasks: remove completed ones and move overdue ones to next day
+    setTasks(prev => prev.map(task => {
+      // Remove completed tasks
+      if (task.day === currentDayName && hasStickers(task)) {
+        return null;
+      }
+      
+      // Move overdue incomplete tasks to the next day
+      if (tasksToMoveForward.some(t => t.id === task.id)) {
+        return {
+          ...task,
+          day: getNextDay(task.day),
+          daysOverdue: 0, // Reset overdue counter since it's moved to new day
+          movedFromDay: task.day // Track original day for reference
+        };
+      }
+      
+      // Update overdue status for tasks staying in place
+      return {
+        ...task,
+        daysOverdue: calculateDaysOverdue(task.createdDate, task.day)
+      };
+    }).filter(Boolean)); // Remove null entries (completed tasks)
   };
 
   // Check for day transitions
   useEffect(() => {
     const checkDayTransition = () => {
-      const today = new Date().toISOString().split('T')[0];
+      const now = new Date();
+      const today = now.toISOString().split('T')[0];
+      
       if (today !== currentDate) {
         processDayEndTasks();
         setCurrentDate(today);
       }
     };
 
-    // Check every minute for day change
-    const interval = setInterval(checkDayTransition, 60000);
+    // Calculate time until midnight for initial timeout
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0); // Set to next midnight
+    const timeUntilMidnight = midnight.getTime() - now.getTime();
+
+    // Set initial timeout for midnight
+    const midnightTimeout = setTimeout(() => {
+      checkDayTransition();
+      
+      // After hitting midnight once, set up daily interval
+      const dailyInterval = setInterval(checkDayTransition, 24 * 60 * 60 * 1000); // Check every 24 hours
+      
+      return () => clearInterval(dailyInterval);
+    }, timeUntilMidnight);
+
+    // Also check every minute as backup (in case of system sleep, etc.)
+    const backupInterval = setInterval(checkDayTransition, 60000);
     
-    // Also check on mount
+    // Check on mount
     checkDayTransition();
     
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(midnightTimeout);
+      clearInterval(backupInterval);
+    };
   }, [currentDate, tasks]);
 
   // Task management functions
@@ -131,6 +187,11 @@ export const TaskProvider = ({ children }) => {
     setCompletedTasks([]);
   };
 
+  // Manual function to trigger day transition (for testing)
+  const triggerDayTransition = () => {
+    processDayEndTasks();
+  };
+
   const value = {
     tasks,
     completedTasks,
@@ -138,6 +199,7 @@ export const TaskProvider = ({ children }) => {
     updateTask,
     deleteTask,
     processDayEndTasks,
+    triggerDayTransition,
     clearCompletedTasks,
     hasStickers,
     days

@@ -27,7 +27,15 @@ const TaskBoard = () => {
     return noteColors[Math.floor(Math.random() * noteColors.length)];
   };
 
-  const [currentDayIndex, setCurrentDayIndex] = useState(0);
+  // Get current day index based on today's actual day
+  const getCurrentDayIndex = () => {
+    const today = new Date();
+    const jsDay = today.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    // Convert to our days array format (0 = Monday, 1 = Tuesday, ..., 6 = Sunday)
+    return jsDay === 0 ? 6 : jsDay - 1;
+  };
+
+  const [currentDayIndex, setCurrentDayIndex] = useState(getCurrentDayIndex());
 
   const currentDay = days[currentDayIndex];
   const currentDayTasks = tasks.filter(task => task.day === currentDay);
